@@ -1,0 +1,23 @@
+# Kernel build artifacts
+*.o
+*.ko
+*.mod
+*.mod.c
+*.mod.o
+*.symvers
+*.order
+.*.cmd
+.tmp_versions/
+.cache.mk
+
+# Userspace binaries
+userspace/vbmc_ctl
+userspace/vbmc_daemon
+
+# Editor & OS files
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db

@@ -1,0 +1,45 @@
+name: Linux Kernel Driver CI
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  pull_request:
+    branches: [ "main", "master" ]
+  workflow_dispatch:
+
+jobs:
+  build-and-test-kernel-driver:
+    name: Build & Live-Test .ko (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, ubuntu-22.04]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Linux Kernel Headers & Toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            build-essential \
+            kmod \
+            device-tree-compiler \
+            linux-headers-$(uname -r)
+
+      - name: Validate Device Tree Overlay Syntax (dtc)
+        run: |
+          dtc -@ -I dts -O dtb -o /tmp/vbmc-guardian.dtbo dts/vbmc-guardian-overlay.dts
+          ls -lh /tmp/vbmc-guardian.dtbo
+
+      - name: Build Kernel Module & User-Space Tools
+        run: |
+          make -C driver
+          make -C userspace
+          modinfo driver/vbmc_guardian.ko
+
+      - name: Run Live Kernel insmod / ioctl / poll() Integration Test
+        run: |
+          sudo bash tests/smoke_test.sh

@@ -1,0 +1,30 @@
+/* SPDX-License-Identifier: GPL-2.0 */
+/*
+ * Device Tree Overlay example for Virtual BMC Guardian Hardware Monitor & WDT
+ * Target: Embedded ARM / ASPEED AST2600 BMC / Raspberry Pi Linux systems
+ *
+ * Compile with:
+ *   dtc -@ -I dts -O dtb -o vbmc-guardian.dtbo dts/vbmc-guardian-overlay.dts
+ */
+
+/dts-v1/;
+/plugin/;
+
+/ {
+	compatible = "aspeed,ast2600", "brcm,bcm2711", "arm,vexpress";
+
+	fragment@0 {
+		target-path = "/soc";
+		__overlay__ {
+			#address-cells = <1>;
+			#size-cells = <1>;
+
+			vbmc_guardian@1e78a000 {
+				compatible = "acme,vbmc-guardian";
+				reg = <0x1e78a000 0x40>;
+				timeout-sec = <20>;
+				status = "okay";
+			};
+		};
+	};
+};
