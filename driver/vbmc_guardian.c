@@ -682,7 +682,7 @@ static const struct watchdog_ops vbmc_wdt_ops = {
 #endif /* IS_ENABLED(CONFIG_WATCHDOG_CORE) */
 
 /* --------------------------------------------------------------------------
- * Sysfs Attributes (/sys/devices/platform/vbmc_guardian*/...)
+ * Sysfs Attributes (/sys/devices/platform/vbmc_guardian/telemetry/)
  * -------------------------------------------------------------------------- */
 
 static ssize_t temp_mc_show(struct device *dev,
